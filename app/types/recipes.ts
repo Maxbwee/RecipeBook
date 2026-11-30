@@ -13,7 +13,6 @@ export type Recipes = {
     updated_at: string;
 }
 
-// Fields the app sends when creating a recipe. id, user_id and the
 // timestamps are filled in by the database.
 export type NewRecipe = Pick<Recipes, 'name'> &
     Partial<Pick<Recipes,
