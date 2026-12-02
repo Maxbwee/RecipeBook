@@ -32,7 +32,7 @@ export default function LoginPage() {
     <div className="flex flex-1 items-center justify-center">
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full max-w-sm p-8 bg-surface rounded-lg shadow">
         <h1 className="text-2xl font-bold">{isSignUp ? 'Sign Up' : 'Sign In'}</h1>
-        {error && <p className="text-red-500 text-sm">{error}</p>}
+        {error && <p role="alert" className="text-danger text-sm">{error}</p>}
         <input
           type="email"
           placeholder="Email"
@@ -45,13 +45,13 @@ export default function LoginPage() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
-        <button type="submit" className="bg-blue-500 text-white p-2 rounded">
+        <button type="submit" className="rounded-lg bg-mustard py-3 font-semibold text-pot">
           {isSignUp ? 'Sign Up' : 'Login'}
         </button>
         <button
           type="button"
           onClick={() => setIsSignUp(!isSignUp)}
-          className="text-blue-500 p-2 rounded"
+          className="rounded-lg p-2 text-sm font-semibold underline underline-offset-4"
         >
           {isSignUp ? 'Already have an account? Login' : "Don't have an account? Sign Up"}
         </button>

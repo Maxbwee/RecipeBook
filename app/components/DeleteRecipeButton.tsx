@@ -31,11 +31,11 @@ export function DeleteRecipeButton({ recipeId }: { recipeId: string }) {
 
     return (
         <>
-            {error && <p className="text-tomato">{error}</p>}
+            {error && <p role="alert" className="text-danger">{error}</p>}
 
             <button
                 onClick={() => setConfirmOpen(true)}
-                className="w-full rounded-lg border border-tomato-dark px-4 py-3 font-semibold text-tomato-dark"
+                className="w-full rounded-lg border border-danger px-4 py-3 font-semibold text-danger"
             >
                 Delete recipe
             </button>

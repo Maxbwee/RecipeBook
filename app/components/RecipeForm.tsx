@@ -137,7 +137,7 @@ export function RecipeForm({recipe}: { recipe?: RecipeWithIngredients}) {
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-            {error && <p className="text-tomato">{error}</p>}
+            {error && <p role="alert" className="text-danger">{error}</p>}
 
             {/* Details */}
             <section className="flex flex-col gap-3">
@@ -163,7 +163,7 @@ export function RecipeForm({recipe}: { recipe?: RecipeWithIngredients}) {
                         <input className="w-16" inputMode="decimal" placeholder="Qty" value={row.quantity} onChange={(e) => updateRow(row.key, "quantity", e.target.value)} />
                         <input className="w-16" placeholder="Unit" value={row.unit} onChange={(e) => updateRow(row.key, "unit", e.target.value)} />
                         <input className="flex-1" placeholder="Ingredient" value={row.name} onChange={(e) => updateRow(row.key, "name", e.target.value)} />
-                        <button type="button" onClick={() => removeRow(row.key)} aria-label="Remove ingredient" className="shrink-0 px-2 text-tomato">✕</button>
+                        <button type="button" onClick={() => removeRow(row.key)} aria-label="Remove ingredient" className="shrink-0 px-2 text-danger">✕</button>
                     </div>
                 ))}
                 <button type="button" onClick={() => setIngredients((rows) => [...rows, emptyRow()])} className="rounded-lg border border-dashed border-field-border py-2 font-semibold">
