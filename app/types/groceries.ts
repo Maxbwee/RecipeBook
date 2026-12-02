@@ -12,4 +12,4 @@ export type GroceryItem = {
 
 
 export type NewGroceryItem = Pick<GroceryItem, 'name'> &
-    Partial<Pick<GroceryItem, 'quantity' | 'unit' | 'recipe_id'>>;
+    Partial<Pick<GroceryItem, 'quantity' | 'unit' | 'recipe_id' | 'position'>>;
