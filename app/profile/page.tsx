@@ -1,17 +1,17 @@
 import { Suspense } from "react";
-import { UserEmail } from "../components/UserEmail";
+import { AccountCard } from "../components/AccountCard";
 import { SignOutButton } from "../components/SignOutButton";
 
 export default function Profile() {
-    return(
-       <div className="flex flex-1 flex-col p-4">
-            <p>Profile page</p>
-            <Suspense fallback={<p>Loading…</p>}>
-                <UserEmail />
+    return (
+        <div className="flex flex-1 flex-col gap-6 p-4">
+            <h1 className="text-2xl font-bold">Profile</h1>
+            <Suspense fallback={<div className="h-20 rounded-lg bg-surface opacity-50" />}>
+                <AccountCard />
             </Suspense>
-            <div className="mt-auto">
-                <SignOutButton/>
+            <div className="mt-auto flex flex-col gap-2">
+                <SignOutButton />
             </div>
         </div>
-    )
+    );
 }

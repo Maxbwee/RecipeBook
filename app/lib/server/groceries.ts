@@ -16,3 +16,19 @@ export async function getGroceries(): Promise<GroceryItem[]> {
     }
     return data;
 }
+
+// How many items are still to buy. `head: true` asks Supabase for just the
+// count, without sending any rows. Returns null if the count couldn't be loaded.
+export async function getGroceriesToBuyCount(): Promise<number | null> {
+    const supabase = await createClient();
+    const { count, error } = await supabase
+        .from('grocery_items')
+        .select('id', { count: 'exact', head: true })
+        .eq('checked', false);
+
+    if (error) {
+        console.error('Error counting groceries:', error);
+        return null;
+    }
+    return count;
+}
