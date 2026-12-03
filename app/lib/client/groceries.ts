@@ -54,7 +54,7 @@ export async function clearChecked() {
     return true;
 }
 
-export async function addRecipeToList(recipeId: string, ingredients: Ingredient[]) {
+export async function addRecipeToList(recipeId: string, ingredients: Pick<Ingredient, 'name' | 'quantity' | 'unit'>[]) {
     const rows: NewGroceryItem[] = ingredients.map((ing, i) => ({
         name: ing.name,
         quantity: ing.quantity,

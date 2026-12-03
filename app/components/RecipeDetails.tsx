@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getRecipe } from "../lib/server/recipes";
 import { DeleteRecipeButton } from "./DeleteRecipeButton";
+import { RecipeToGroceryButton } from "./RecipeToGroceryButton";
 
 export async function RecipeDetails({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params;
@@ -46,6 +47,18 @@ export async function RecipeDetails({ params }: { params: Promise<{ id: string }
                 )}
             </section>
 
+            {recipe.recipe_ingredients.length > 0 &&
+                <section>
+                    <RecipeToGroceryButton
+                        recipeId={recipe.id}
+                        ingredients={recipe.recipe_ingredients.map(({ name, quantity, unit }) => ({ name, quantity, unit }))}
+                    />
+                </section>
+            }
+
+
+
+
             {recipe.instructions && (
                 <section className="flex flex-col gap-2">
                     <h2 className="text-lg font-semibold">Cooking Instructions</h2>
@@ -59,6 +72,6 @@ export async function RecipeDetails({ params }: { params: Promise<{ id: string }
                 <DeleteRecipeButton recipeId={recipe.id} />
             </footer>
         </article>
-        
+
     );
 }
