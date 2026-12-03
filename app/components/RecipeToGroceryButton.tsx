@@ -7,6 +7,16 @@ import { ShoppingCartPlus } from "lucide-react";
 
 
 
+const items = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
+
+// e.g. "Added 3 items. Updated 2 items already on your list."
+function describeResult(added: number, merged: number) {
+    const parts = [];
+    if (added > 0) parts.push(`Added ${items(added)} to your grocery list.`);
+    if (merged > 0) parts.push(`Updated ${items(merged)} already on your list.`);
+    return parts.join(" ");
+}
+
 type Props = {
     recipeId: string;
     ingredients: Pick<Ingredient, 'name' | 'quantity' | 'unit'>[];
@@ -26,14 +36,17 @@ export function RecipeToGroceryButton({ recipeId, ingredients }: Props) {
     
     const handleAddToGroceries = async () => {
         setError("");
+        // Clear first: setting the exact same text again wouldn't count as a
+        // change, so the message wouldn't reappear or restart its timer.
+        setMessage("");
         setAdding(true);
-        const itemsToListAdded = await addRecipeToList(recipeId, ingredients);
+        const result = await addRecipeToList(recipeId, ingredients);
         setAdding(false);
 
-        if (!itemsToListAdded) {
+        if (!result) {
             return setError("Couldn't add the ingredients. Try again.");
         }
-        setMessage(`Added ${ingredients.length} items to your grocery list`);
+        setMessage(describeResult(result.added, result.merged));
         router.refresh();
     }
 
